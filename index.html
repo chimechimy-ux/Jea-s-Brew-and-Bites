@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">  
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Jea's Brew & Bites — thoughtfully brewed coffee, fresh bakes, and a warm place to pause.">
+  <title>Jea's Brew & Bites| Coffee & Good Moments</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="navbar" id="top">
+    <a class="logo" href="#top" aria-label="Jea's Brew & Bites">Jea's Brew <span>& </span>Bites</a>
+    <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#top">Home</a>
+      <a href="#about">About</a>
+      <a href="menu.html">Menu</a>
+      <a href="#gallery">Gallery</a>
+      <a class="contact-link" href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero parallax" aria-label="Coffee shop introduction">
+      <div class="hero-shade"></div>
+      <div class="hero-content">
+        <p class="eyebrow">GOOD COFFEE, SLOW MOMENTS.</p>
+        <h1>A<br><em>everyday.</em></h1>
+        <p class="hero-copy">Freshly brewed coffee, comforting bites, and a cozy corner waiting for you.</p>
+        <a class="button button-light" href="menu.html">Explore our menu <span aria-hidden="true">↗</span></a>
+      </div>
+      <a class="scroll-cue" href="#about"><span></span> SCROLL TO EXPLORE</a>
+    </section>
+<section class="about-section" id="about">
+  <div class="about-video">
+    <video id="montage" autoplay muted loop playsinline preload="auto">
+      <source src="videoo/HEHE.mp4" type="video/mp4">
+    </video>
+    <button class="video-hint" id="videoHint" type="button" hidden>▶ Tap to play</button>
+  </div>
+
+  <div class="about-text">
+    <p class="eyebrow eyebrow-dark">ABOUT US</p>
+    <h2>A little corner for <em>good coffee.</em></h2>
+    <p>Jea's Brew &amp; Bites started with a simple idea: make every cup with care and give people a cozy place to slow down. From grinding the beans to the final pour, each drink is prepared by hand, right in front of you.</p>
+    <p>Along with our espresso drinks, matcha, milk teas, and fruit sodas, we bake fresh pastries to go with them. Whether you're here for a quick pick-up or a long afternoon, there's always a seat for you.</p>
+    <ul class="about-points">
+      <li><strong>Handcrafted</strong><span>Every drink made to order</span></li>
+      <li><strong>Fresh daily</strong><span>Pastries and bakes</span></li>
+      <li><strong>Open daily</strong><span>3:00 PM – 2:00 AM</span></li>
+    </ul>
+    <a class="button button-dark" href="menu.html">See the menu <span aria-hidden="true">↗</span></a>
+  </div>
+</section>
+<script>
+  (function () {
+    var v = document.getElementById("montage");
+    var hint = document.getElementById("videoHint");
+    if (!v || !hint) return;
+
+    var p = v.play();
+    if (p && p.catch) p.catch(function () { hint.hidden = false; });
+    hint.addEventListener("click", function () {
+      v.play();
+      hint.hidden = true;
+    });
+
+    v.addEventListener("error", function () {
+      hint.textContent = "Video file not found: put opo.mp4 next to index.html";
+      hint.hidden = false;
+    }, true);
+  })();
+</script>
+</section>
+    <section class="parallax quote-band">       
+      <div class="quote-overlay"></div>
+      <blockquote>“Take your time.<br>Enjoy the little things.”</blockquote>
+        <p>YOUR COZY CORNER IN SAN BARTOLOME</p>
+    </section>
+  
+    <section class="menu-section section-pad" id="menu">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow eyebrow-dark">A FEW HOUSE FAVORITES</p>
+          <h2>Made to <em>make your day.</em></h2>
+        </div>
+        <p class="section-side-copy">From your everyday espresso to something sweet, find your new favorite.</p>
+      </div>
+
+      <div class="filter-row" role="group" aria-label="Filter menu items">
+        <button class="filter-button active" type="button" data-filter="all" aria-pressed="true">All favorites</button>
+        <button class="filter-button" type="button" data-filter="coffee" aria-pressed="false">Coffee</button>
+        <button class="filter-button" type="button" data-filter="noncoffee" aria-pressed="false">Non-coffee</button>
+        <button class="filter-button" type="button" data-filter="bakes" aria-pressed="false">Bakes</button>
+      </div>
+
+      <div class="menu-grid">
+        <article class="menu-card" data-category="coffee">
+          <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=900&q=85" alt="Iced latte in a glass">
+          <div class="menu-card-info"><div><h3>Brown Sugar Latte</h3><p>Espresso, milk & house brown sugar</p></div><strong>₱145</strong></div>
+        </article>
+        <article class="menu-card" data-category="coffee">
+          <img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=900&q=85" alt="Hot cappuccino with latte art">
+          <div class="menu-card-info"><div><h3>Classic Cappuccino</h3><p>Rich espresso with silky milk foam</p></div><strong>₱130</strong></div>
+        </article>
+        <article class="menu-card" data-category="noncoffee">
+          <img src="https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=900&q=85" alt="Iced matcha drink">
+          <div class="menu-card-info"><div><h3>Iced Matcha</h3><p>Earthy matcha with creamy milk</p></div><strong>₱150</strong></div>
+        </article>
+        <article class="menu-card" data-category="bakes">
+          <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=900&q=85" alt="Freshly baked croissants">
+          <div class="menu-card-info"><div><h3>Butter Croissant</h3><p>Flaky, golden, baked fresh</p></div><strong>₱95</strong></div>
+        </article>
+        <article class="menu-card" data-category="bakes">
+          <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=900&q=85" alt="Chocolate brownie">
+          <div class="menu-card-info"><div><h3>Chocolate Brownie</h3><p>Deep cocoa, soft center</p></div><strong>₱110</strong></div>
+        </article>
+        <article class="menu-card" data-category="noncoffee">
+          <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=900&q=85" alt="Refreshing fruit iced tea">
+          <div class="menu-card-info"><div><h3>Citrus Iced Tea</h3><p>Bright, refreshing & lightly sweet</p></div><strong>₱120</strong></div>
+        </article>
+      </div>
+      <p class="menu-note">Menu and prices are sample content. Replace them with your coffee shop's actual products and prices.</p>
+    </section>
+
+    <section class="gallery-section section-pad" id="gallery">
+      <div class="section-heading">
+        <div>
+          <h2>Little things, <em>lovingly made.</em></h2>
+            <p class="eyebrow eyebrow-dark">A GLIMPSE INSIDE</p>
+        </div>
+      </div>
+    <div class="gallery-grid">
+  <figure class="gallery-tall"><img src="images/cozy.jpg" alt="Jea's Brew &amp; Bites menu with an iced latte and a brownie" loading="lazy"><figcaption>Our cozy space</figcaption></figure>
+  <figure><img src="images/fresh.jpg" alt="Freshly baked chocolate chip cookies on display" loading="lazy"><figcaption>Freshly prepared</figcaption></figure>
+  <figure><img src="images/stay.jpg" alt="Outdoor seating under string lights at night" loading="lazy"><figcaption>Stay a little longer</figcaption></figure>
+  <figure><img src="images/intention.jpg" alt="Loaded cheesy fries with iced drinks" loading="lazy"><figcaption>Made with intention</figcaption></figure>
+  <figure><img src="images/daily.jpg" alt="Three of our drinks on a wooden table" loading="lazy"><figcaption>Your daily cup</figcaption></figure>
+</div>
+    </section>
+
+    <section class="contact-section parallax" id="contact">
+      <div class="contact-overlay"></div>
+      <div class="contact-content">
+        <p class="eyebrow">WE'D LOVE TO HAVE YOU HERE</p>
+        <h2>Your table<br>is <em>waiting.</em></h2>
+        <p>Drop by for your favorite drink, a fresh pastry, or simply a moment to yourself.</p>
+        <div class="contact-details">
+          <p><strong>Find us</strong><br>Block 1, Lot 16 Katipunan Avenue, Brgy. San Bartolome, Quezon City, Philippines, 1116</p>
+          <p><strong>Opening hours</strong><br>Tuesday–Sunday · 3:00 PM–2:00 AM</p>
+          <p><strong>Say hello</strong><br>[Your phone number] · [Your email]</p>
+        </div>
+        <a class="button button-light" href="mailto:hello@example.com">Send us a message <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="footer-brand" href="#top">Jea's Brew<span> &</span> Bites</a>
+    <p>Every good coffee comes good moments</p>
+    <a href="#top">Back to top ↑</a>
+    <small>© <span id="year"></span>Jea's Brew & Bites. All rights reserved.</small>
+  </footer>
