@@ -12,6 +12,15 @@
   <script src="script.js" defer></script>
 </head>
 <body>
+  <dialog class="site-intro" id="siteIntro" aria-labelledby="introName">
+    <button class="intro-enter" id="enterSite" type="button" aria-label="Enter Jea's Brew &amp; Bites" autofocus>
+      <span class="intro-card">
+        <span class="intro-kicker">WELCOME TO</span>
+        <span class="intro-name" id="introName">Jea's Brew<br><span>&amp; Bites</span></span>
+        <span class="intro-prompt">Click anywhere to enter</span>
+      </span>
+    </button>
+  </dialog>
   <header class="navbar" id="top">
     <a class="logo" href="https://www.facebook.com/profile.php?id=61593657718795" aria-label="Visit Jea's Brew & Bites on Facebook">Jea's Brew <span>& </span>Bites</a>
     <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
@@ -24,20 +33,19 @@
     </nav>
   </header>
 
-  <main>
+  <main id="mainContent" tabindex="-1">
     <section class="hero parallax" aria-label="Coffee shop introduction">
       <div class="hero-shade"></div>
       <div class="hero-content">
-        <p class="eyebrow">A GOOD COFFEE FOR SLOW EVENINGS</p>
+        <p class="eyebrow">A GOOD PLACE FOR SLOW EVENINGS</p>
         <h1>Brewed for<br><em>every soul</em></h1>
-        <p class="hero-copy">Freshly made drinks to quench your thirst.</p>
         <a class="button button-light" href="menu.html">Explore our menu <span aria-hidden="true">↗</span></a>
       </div>
       <a class="scroll-cue" href="#about"><span></span> SCROLL TO EXPLORE</a>
     </section>
 <section class="about-section" id="about">
   <div class="about-video">
-    <video autoplay muted controls playsinline preload="metadata" aria-label="Jea's Brew &amp; Bites video">
+    <video autoplay muted playsinline preload="metadata" aria-label="Jea's Brew &amp; Bites video">
       <source src="videoo/HEHE.mp4" type="video/mp4">
       Your browser does not support embedded video.
     </video>
@@ -45,7 +53,7 @@
 
   <div class="about-text">
     <p class="eyebrow eyebrow-dark">ABOUT US</p>
-    <h2>A little corner for<br><em>good coffee</em></h2>
+    <h2>A little corner for<br><em>good hangouts</em></h2>
     <p>Jea's Brew &amp; Bites started with a simple idea: make every cup with care and give people a cozy place to slow down. From grinding the beans to the final pour, each drink is prepared by hand, right in front of you.</p>
     <p>Along with our espresso drinks, matcha, milk teas, and fruit sodas, we bake fresh pastries to go with them. Whether you're here for a quick pick-up or a long afternoon, there's always a seat for you.</p>
     <ul class="about-points">
@@ -58,7 +66,7 @@
 </section>
     <section class="parallax quote-band">       
       <div class="quote-overlay"></div>
-      <blockquote>“Take your time.<br>Enjoy the little things.”</blockquote>
+      <blockquote>“Take your time.<br>Enjoy little moments”</blockquote>
         <p>YOUR COZY CORNER IN SAN BARTOLOME</p>
     </section>
 
@@ -76,7 +84,7 @@
           <div class="mood-options" role="group" aria-label="Choose a drink mood">
             <button class="mood-button is-active" type="button" data-drink="Iced Biscoff Latte" data-note="Sweet, creamy, and made for a cozy little treat." data-price="180" aria-pressed="true">
               <span>Cozy &amp; sweet</span>
-              <small>For a comforting treat</small>
+              <small>For a sweet treat</small>
             </button>
             <button class="mood-button" type="button" data-drink="Iced Mocha Latte" data-note="A rich chocolate-and-coffee pick for when you want something bold." data-price="150" aria-pressed="false">
               <span>Bold &amp; rich</span>
@@ -101,15 +109,15 @@
               <span class="brew-stamp-bean" aria-hidden="true"></span>
               <span>BREWED<br>WITH CARE</span>
             </div>
-          </div>
-          <div class="featured-copy">
-            <p class="eyebrow eyebrow-dark">THE FEATURED SIP</p>
-            <div class="featured-title">
-              <h3>Iced Spanish Latte</h3>
-              <strong>₱120</strong>
+            <div class="featured-copy">
+              <p class="eyebrow">THE FEATURED SIP</p>
+              <div class="featured-title">
+                <h3>Iced Spanish Latte</h3>
+                <strong>₱120</strong>
+              </div>
+              <p>A smooth espresso-and-milk favorite with a gently sweet finish.</p>
+              <a href="menu.html">Find it on the menu <span aria-hidden="true">↗</span></a>
             </div>
-            <p>A smooth espresso-and-milk favorite with a gently sweet finish.</p>
-            <a href="menu.html">Find it on the menu <span aria-hidden="true">↗</span></a>
           </div>
         </article>
       </div>

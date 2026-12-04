@@ -1,5 +1,19 @@
-const SHOP_MESSENGER = "yourpagename";
-const SHOP_EMAIL = "jea'sbrewandbite@gmail.com";
+const SHOP_FACEBOOK_MESSAGES = "https://www.facebook.com/messages/t/61593657718795";
+
+const siteIntro = document.querySelector("#siteIntro");
+const enterSite = document.querySelector("#enterSite");
+
+if (siteIntro instanceof HTMLDialogElement && enterSite instanceof HTMLButtonElement) {
+  siteIntro.showModal();
+  siteIntro.addEventListener("close", () => {
+    document.body.classList.add("site-entered");
+    document.querySelector("#mainContent")?.focus({ preventScroll: true });
+  });
+  siteIntro.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") siteIntro.close();
+  });
+  enterSite.addEventListener("click", () => siteIntro.close());
+}
 
 const menuToggle = document.querySelector(".menu-toggle");
 const navLinks = document.querySelector(".nav-links");
@@ -100,8 +114,6 @@ if (yearElement) yearElement.textContent = new Date().getFullYear();
 (function () {
   if (!document.querySelector(".menu-card, #moodAddToCart")) return;
 
-  // CHANGE THESE TWO LINES
-  const SHOP_MESSENGER = "yourpagename";      // from facebook.com/yourpagename
   const SHOP_EMAIL = "jea'sbrewandbite@gmail.com";
 
   const peso = (n) => "₱" + n.toLocaleString("en-PH");
@@ -118,7 +130,7 @@ if (yearElement) yearElement.textContent = new Date().getFullYear();
         <input id="orderName" type="text" placeholder="Your name">
         <select id="orderType"><option>Pick-up</option><option>Dine-in</option></select>
         <textarea id="orderNote" rows="2" placeholder="Notes (e.g. less sweet, no ice)"></textarea>
-        <button class="cart-send cart-messenger" type="button">Send order via Messenger</button>
+        <button class="cart-send cart-messenger" type="button">Message us on Facebook</button>
         <button class="cart-send cart-email" type="button">Send order via Email</button>
         <p class="cart-hint"></p>
       </div>
@@ -277,16 +289,9 @@ if (yearElement) yearElement.textContent = new Date().getFullYear();
     return true;
   }
 
-  document.querySelector(".cart-messenger").addEventListener("click", async () => {
+  document.querySelector(".cart-messenger").addEventListener("click", () => {
     if (!ready()) return;
-    const text = orderText();
-    try {
-      await navigator.clipboard.writeText(text);
-      hint.textContent = "Order copied! Paste it in the Messenger chat and press send.";
-    } catch (e) {
-      window.prompt("Copy your order, then paste it in Messenger:", text);
-    }
-    window.open("https://m.me/" + SHOP_MESSENGER, "_blank");
+    window.location.assign(SHOP_FACEBOOK_MESSAGES);
   });
 
   document.querySelector(".cart-email").addEventListener("click", () => {
