@@ -139,6 +139,20 @@ if (yearElement) yearElement.textContent = new Date().getFullYear();
   const drawer = document.querySelector(".cart-drawer");
   const backdrop = document.querySelector(".cart-backdrop");
   const hint = document.querySelector(".cart-hint");
+  let authClient = null;
+  let authSetupError = "Authentication is not configured. Please contact the site owner.";
+  const authConfig = window.SUPABASE_CONFIG;
+  if (!window.supabase || typeof window.supabase.createClient !== "function") {
+    authSetupError = "The sign-in service could not be loaded. Check your connection and try again.";
+  } else if (authConfig && typeof authConfig.url === "string" &&
+      typeof authConfig.publishableKey === "string" &&
+      !authConfig.url.startsWith("YOUR_") && !authConfig.publishableKey.startsWith("YOUR_")) {
+    try {
+      authClient = window.supabase.createClient(authConfig.url, authConfig.publishableKey);
+    } catch (error) {
+      authSetupError = "Authentication could not be initialized: " + error.message;
+    }
+  }
   let cart = {};
   try {
     const savedCart = localStorage.getItem("jeaCart");
@@ -282,24 +296,76 @@ if (yearElement) yearElement.textContent = new Date().getFullYear();
       (note ? "\nNotes: " + note : "");
   }
 
-  function ready() {
+  function hasItems() {
     if (!Object.keys(cart).length) { hint.textContent = "Please add an item first."; return false; }
+    return true;
+  }
+
+  function ready() {
     if (!document.querySelector("#orderName").value.trim()) { hint.textContent = "Please enter your name."; return false; }
     hint.textContent = "";
     return true;
   }
 
-  document.querySelector(".cart-messenger").addEventListener("click", () => {
-    if (!ready()) return;
-    window.location.assign(SHOP_FACEBOOK_MESSAGES);
+  function showLoginRequired() {
+    const returnTo = window.location.pathname.endsWith("/menu.html") ? "menu.html" : "index.html";
+    const loginLink = document.createElement("a");
+    loginLink.href = "login.html?returnTo=" + encodeURIComponent(returnTo);
+    loginLink.textContent = "Log in";
+    hint.replaceChildren(document.createTextNode("Please log in before placing your order. "), loginLink);
+  }
+
+  async function verifySignedIn() {
+    if (!authClient) {
+      hint.textContent = authSetupError;
+      return false;
+    }
+    try {
+      const sessionResult = await authClient.auth.getSession();
+      if (sessionResult.error) throw sessionResult.error;
+      if (!sessionResult.data.session) {
+        showLoginRequired();
+        return false;
+      }
+
+      const userResult = await authClient.auth.getUser();
+      if (userResult.error) throw userResult.error;
+      if (!userResult.data.user) {
+        showLoginRequired();
+        return false;
+      }
+      return true;
+    } catch (error) {
+      hint.textContent = "We couldn't verify your sign-in. Please try again. " + error.message;
+      return false;
+    }
+  }
+
+  async function runOrderAction(button, sendOrder) {
+    if (!hasItems()) return;
+    button.disabled = true;
+    try {
+      if (!(await verifySignedIn()) || !ready()) return;
+      sendOrder();
+    } finally {
+      button.disabled = false;
+    }
+  }
+
+  const messengerButton = document.querySelector(".cart-messenger");
+  messengerButton.addEventListener("click", () => {
+    runOrderAction(messengerButton, () => window.location.assign(SHOP_FACEBOOK_MESSAGES));
   });
 
-  document.querySelector(".cart-email").addEventListener("click", () => {
-    if (!ready()) return;
-    window.location.href = "mailto:" + SHOP_EMAIL + "?subject=" +
-      encodeURIComponent("New order") + "&body=" + encodeURIComponent(orderText());
+  const emailButton = document.querySelector(".cart-email");
+  emailButton.addEventListener("click", () => {
+    runOrderAction(emailButton, () => {
+      window.location.href = "mailto:" + SHOP_EMAIL + "?subject=" +
+        encodeURIComponent("New order") + "&body=" + encodeURIComponent(orderText());
+    });
   });
 
   render();
+  if (new URLSearchParams(window.location.search).get("openCart") === "1") openCart();
 })();
 

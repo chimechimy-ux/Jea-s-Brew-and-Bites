@@ -9,6 +9,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Lato:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="auth-config.js" defer></script>
   <script src="script.js" defer></script>
 </head>
 <body>
@@ -29,6 +31,7 @@
       <a href="#about">About</a>
       <a href="menu.html">Menu</a>
       <a href="#gallery">Gallery</a>
+      <a href="login.html">Log in</a>
       <a class="contact-link" href="#contact">Contact</a>
     </nav>
   </header>
@@ -39,7 +42,10 @@
       <div class="hero-content">
         <p class="eyebrow">A GOOD PLACE FOR SLOW EVENINGS</p>
         <h1>Brewed for<br><em>every soul</em></h1>
-        <a class="button button-light" href="menu.html">Explore our menu <span aria-hidden="true">↗</span></a>
+        <div class="hero-actions" aria-label="Explore the site">
+          <a class="hero-action" href="menu.html">Explore our menu <span aria-hidden="true">↗</span></a>
+          <a class="hero-action" href="login.html">Log in <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
       <a class="scroll-cue" href="#about"><span></span> SCROLL TO EXPLORE</a>
     </section>
@@ -162,3 +168,5 @@
     <a href="#top">Back to top ↑</a>
     <small>© <span id="year"></span>Jea's Brew & Bites. All rights reserved.</small>
   </footer>
+</body>
+</html>
