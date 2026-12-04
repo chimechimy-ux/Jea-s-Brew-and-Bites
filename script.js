@@ -1,5 +1,5 @@
 const SHOP_MESSENGER = "yourpagename";
-const SHOP_EMAIL = "hello@example.com";
+const SHOP_EMAIL = "jea'sbrewandbite@gmail.com";
 
 const menuToggle = document.querySelector(".menu-toggle");
 const navLinks = document.querySelector(".nav-links");
@@ -64,22 +64,47 @@ filterButtons.forEach((button) => {
   });
 });
 
+const moodButtons = document.querySelectorAll(".mood-button");
+const moodDrink = document.querySelector("#moodDrink");
+const moodNote = document.querySelector("#moodNote");
+const moodAddButton = document.querySelector("#moodAddToCart");
+
+if (moodDrink && moodNote) {
+  moodButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const isDeselecting = button.classList.contains("is-active");
+      moodButtons.forEach((item) => {
+        item.classList.remove("is-active");
+        item.setAttribute("aria-pressed", "false");
+      });
+      if (isDeselecting) {
+        moodDrink.textContent = "Choose a mood";
+        moodNote.textContent = "Select a mood above to find a drink that fits.";
+        if (moodAddButton) moodAddButton.disabled = true;
+        return;
+      }
+      button.classList.add("is-active");
+      button.setAttribute("aria-pressed", "true");
+      moodDrink.textContent = button.dataset.drink;
+      moodNote.textContent = button.dataset.note;
+      if (moodAddButton) moodAddButton.disabled = false;
+    });
+  });
+}
+
 // COPYRIGHT YEAR
 const yearElement = document.querySelector("#year");
 if (yearElement) yearElement.textContent = new Date().getFullYear();
 
 // ===== CART & ORDERING =====
 (function () {
-  if (!document.querySelector(".menu-card")) return;
+  if (!document.querySelector(".menu-card, #moodAddToCart")) return;
 
   // CHANGE THESE TWO LINES
   const SHOP_MESSENGER = "yourpagename";      // from facebook.com/yourpagename
-  const SHOP_EMAIL = "hello@example.com";
+  const SHOP_EMAIL = "jea'sbrewandbite@gmail.com";
 
   const peso = (n) => "₱" + n.toLocaleString("en-PH");
-  let cart = {};
-  try { cart = JSON.parse(localStorage.getItem("jeaCart")) || {}; } catch (e) {}
-  const save = () => { try { localStorage.setItem("jeaCart", JSON.stringify(cart)); } catch (e) {} };
 
   // Build the cart button and the slide-in cart
   document.body.insertAdjacentHTML("beforeend", `
@@ -102,6 +127,28 @@ if (yearElement) yearElement.textContent = new Date().getFullYear();
   const drawer = document.querySelector(".cart-drawer");
   const backdrop = document.querySelector(".cart-backdrop");
   const hint = document.querySelector(".cart-hint");
+  let cart = {};
+  try {
+    const savedCart = localStorage.getItem("jeaCart");
+    if (savedCart) {
+      const parsedCart = JSON.parse(savedCart);
+      if (!parsedCart || typeof parsedCart !== "object" || Array.isArray(parsedCart)) {
+        throw new TypeError("Saved basket has an invalid format.");
+      }
+      cart = parsedCart;
+    }
+  } catch (error) {
+    hint.textContent = "Your saved basket could not be loaded. You can start a new basket.";
+  }
+  const save = (nextCart) => {
+    try {
+      localStorage.setItem("jeaCart", JSON.stringify(nextCart));
+      return true;
+    } catch (error) {
+      hint.textContent = "Your basket could not be saved in this browser. Keep this page open while ordering.";
+      return false;
+    }
+  };
   const openCart = () => { drawer.classList.add("open"); backdrop.classList.add("open"); };
   const closeCart = () => { drawer.classList.remove("open"); backdrop.classList.remove("open"); };
   document.querySelector(".cart-fab").addEventListener("click", openCart);
@@ -109,9 +156,33 @@ if (yearElement) yearElement.textContent = new Date().getFullYear();
   backdrop.addEventListener("click", closeCart);
 
   function add(name, price) {
-    if (!cart[name]) cart[name] = { price: price, qty: 0 };
-    cart[name].qty++;
-    save(); render();
+    const nextCart = Object.assign({}, cart);
+    const existingItem = nextCart[name];
+    nextCart[name] = { price: price, qty: existingItem ? existingItem.qty + 1 : 1 };
+    if (!save(nextCart)) return false;
+    cart = nextCart;
+    render();
+    return true;
+  }
+
+  const moodAddButton = document.querySelector("#moodAddToCart");
+  if (moodAddButton) {
+    moodAddButton.addEventListener("click", () => {
+      const selectedMood = document.querySelector(".mood-button.is-active");
+      const name = selectedMood ? selectedMood.dataset.drink : "";
+      const price = selectedMood ? Number(selectedMood.dataset.price) : NaN;
+      if (!name || !Number.isFinite(price) || price <= 0) {
+        hint.textContent = "Please choose a valid drink before adding it.";
+        openCart();
+        return;
+      }
+      if (!add(name, price)) {
+        openCart();
+        return;
+      }
+      hint.textContent = `${name} added to your basket for ${peso(price)}.`;
+      openCart();
+    });
   }
 
   function render() {
@@ -138,9 +209,14 @@ if (yearElement) yearElement.textContent = new Date().getFullYear();
     const b = e.target.closest("button[data-i]");
     if (!b) return;
     const name = Object.keys(cart)[Number(b.dataset.i)];
-    cart[name].qty += Number(b.dataset.d);
-    if (cart[name].qty <= 0) delete cart[name];
-    save(); render();
+    const nextCart = Object.assign({}, cart);
+    nextCart[name] = Object.assign({}, nextCart[name], {
+      qty: nextCart[name].qty + Number(b.dataset.d)
+    });
+    if (nextCart[name].qty <= 0) delete nextCart[name];
+    if (!save(nextCart)) return;
+    cart = nextCart;
+    render();
   });
 
   // Add an "Add to cart" button to every menu card
@@ -152,7 +228,10 @@ if (yearElement) yearElement.textContent = new Date().getFullYear();
     btn.className = "add-btn";
     btn.textContent = "+ Add to cart";
     btn.addEventListener("click", () => {
-      add(name, price);
+      if (!add(name, price)) {
+        openCart();
+        return;
+      }
       btn.textContent = "Added ✓";
       setTimeout(() => (btn.textContent = "+ Add to cart"), 900);
     });
