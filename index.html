@@ -37,10 +37,10 @@
     </section>
 <section class="about-section" id="about">
   <div class="about-video">
-    <video id="montage" autoplay muted loop playsinline preload="auto">
+    <video autoplay muted controls playsinline preload="metadata" aria-label="Jea's Brew &amp; Bites video">
       <source src="videoo/HEHE.mp4" type="video/mp4">
+      Your browser does not support embedded video.
     </video>
-    <button class="video-hint" id="videoHint" type="button" hidden>▶ Tap to play</button>
   </div>
 
   <div class="about-text">
@@ -55,26 +55,6 @@
     </ul>
     <a class="button button-dark" href="menu.html">See the menu <span aria-hidden="true">↗</span></a>
   </div>
-</section>
-<script>
-  (function () {
-    var v = document.getElementById("montage");
-    var hint = document.getElementById("videoHint");
-    if (!v || !hint) return;
-
-    var p = v.play();
-    if (p && p.catch) p.catch(function () { hint.hidden = false; });
-    hint.addEventListener("click", function () {
-      v.play();
-      hint.hidden = true;
-    });
-
-    v.addEventListener("error", function () {
-      hint.textContent = "Video file not found: check the video folder";
-      hint.hidden = false;
-    }, true);
-  })();
-</script>
 </section>
     <section class="parallax quote-band">       
       <div class="quote-overlay"></div>
