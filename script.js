@@ -220,9 +220,26 @@ if (yearElement) yearElement.textContent = new Date().getFullYear();
   });
 
   // Add an "Add to cart" button to every menu card
-  document.querySelectorAll(".menu-card").forEach((card) => {
+  document.querySelectorAll(".menu-card").forEach((card, index) => {
     const name = card.querySelector("h3").textContent.trim();
     const price = parseInt(card.querySelector("strong").textContent.replace(/\D/g, ""), 10);
+    const details = card.querySelector(".menu-card-info");
+    const toggle = document.createElement("button");
+    const detailsId = `menu-card-details-${index + 1}`;
+    toggle.type = "button";
+    toggle.className = "menu-card-toggle";
+    toggle.textContent = name;
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-controls", detailsId);
+    toggle.setAttribute("aria-label", `Show details for ${name}`);
+    details.id = detailsId;
+    toggle.addEventListener("click", () => {
+      const expanded = card.classList.toggle("details-open");
+      toggle.setAttribute("aria-expanded", String(expanded));
+      toggle.setAttribute("aria-label", `${expanded ? "Hide" : "Show"} details for ${name}`);
+    });
+    card.insertBefore(toggle, details);
+
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "add-btn";
