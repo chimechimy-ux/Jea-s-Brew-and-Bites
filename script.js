@@ -3,6 +3,15 @@ const SHOP_EMAIL = "hello@example.com";
 
 const menuToggle = document.querySelector(".menu-toggle");
 const navLinks = document.querySelector(".nav-links");
+const logoLink = document.querySelector(".navbar .logo");
+
+if (logoLink) {
+  logoLink.addEventListener("click", (event) => {
+    if (!window.confirm("Open Jea's Brew & Bites on Facebook?")) {
+      event.preventDefault();
+    }
+  });
+}
 
 if (menuToggle && navLinks) {
   menuToggle.addEventListener("click", () => {
@@ -15,6 +24,24 @@ if (menuToggle && navLinks) {
       navLinks.classList.remove("open");
       menuToggle.setAttribute("aria-expanded", "false");
     });
+  });
+}
+
+const revealTextElements = document.querySelectorAll(
+  "main h1, main h2, main h3, main p, main blockquote, main li, main figcaption, main .button, main .filter-button, main .menu-card-info > strong, .navbar .logo, .nav-links a, .site-footer a, .site-footer p, .site-footer small"
+);
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+if (revealTextElements.length && "IntersectionObserver" in window && !prefersReducedMotion) {
+  const textObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      entry.target.classList.toggle("scroll-revealed", entry.isIntersecting);
+    });
+  }, { threshold: 0.15 });
+
+  revealTextElements.forEach((element) => {
+    element.classList.add("scroll-reveal");
+    textObserver.observe(element);
   });
 }
 
@@ -43,6 +70,8 @@ if (yearElement) yearElement.textContent = new Date().getFullYear();
 
 // ===== CART & ORDERING =====
 (function () {
+  if (!document.querySelector(".menu-card")) return;
+
   // CHANGE THESE TWO LINES
   const SHOP_MESSENGER = "yourpagename";      // from facebook.com/yourpagename
   const SHOP_EMAIL = "hello@example.com";
@@ -63,7 +92,7 @@ if (yearElement) yearElement.textContent = new Date().getFullYear();
         <div class="cart-total"><span>Total</span><strong>₱0</strong></div>
         <input id="orderName" type="text" placeholder="Your name">
         <select id="orderType"><option>Pick-up</option><option>Dine-in</option></select>
-\        <textarea id="orderNote" rows="2" placeholder="Notes (e.g. less sweet, no ice)"></textarea>
+        <textarea id="orderNote" rows="2" placeholder="Notes (e.g. less sweet, no ice)"></textarea>
         <button class="cart-send cart-messenger" type="button">Send order via Messenger</button>
         <button class="cart-send cart-email" type="button">Send order via Email</button>
         <p class="cart-hint"></p>
