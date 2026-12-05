@@ -35,8 +35,7 @@
       <a class="contact-link" href="#contact">Contact</a>
     </nav>
   </header>
-<a href="login.html">My Account</a>
-<a href="login.html" class="login-btn">LOGIN / REGISTER</a>
+
   <main id="mainContent" tabindex="-1">
     <section class="hero parallax" aria-label="Coffee shop introduction">
       <div class="hero-shade"></div>
@@ -47,6 +46,134 @@
           <a class="hero-action" href="menu.html">Explore our menu <span aria-hidden="true">↗</span></a>
           <a class="hero-action" href="login.html">Log in <span aria-hidden="true">↗</span></a>
         </div>
+        head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Customer Dashboard</title>
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+<div class="auth-container">
+    <div class="auth-box">
+        <h1>Welcome to Jea's!</h1>
+        <p id="welcome"></p>
+        <a href="menu.html">Browse Our Menu</a>
+        <h3 style="margin-top:25px">My Orders</h3>
+        <div id="myOrders"></div>
+        <button onclick="logout()">LOG OUT</button>
+    </div>
+</div>
+
+<script src="js/auth.js"></script>
+<script>
+const user = JSON.parse(localStorage.getItem("loggedInUser") || "null");
+
+if (!user || user.role !== "customer") {
+    window.location.href = "login.html";
+} else {
+    document.getElementById("welcome").textContent =
+        "Hello, " + user.name + "!";
+
+    const orders = JSON.parse(localStorage.getItem("orders") || "[]");
+    const myOrders = orders.filter(o => o.email === user.email);
+    const container = document.getElementById("myOrders");
+
+    if (myOrders.length === 0) {
+        container.textContent = "You haven't placed any orders yet.";
+    } else {
+        myOrders.forEach(order => {
+            const p = document.createElement("p");
+            p.textContent = order.items.map(i =>
+                i.name + " (" + i.size + ")"
+            ).join(", ") + " | ₱" + order.total + " | " + order.status;
+            container.appendChild(p);
+        });
+    }
+}
+</script>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Staff Dashboard</title>
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+<div class="auth-container">
+    <div class="auth-box">
+        <h1>Staff Dashboard</h1>
+        <p id="welcome"></p>
+        <h3>Customer Orders</h3>
+        <div id="orders"></div>
+        <button onclick="logout()">LOG OUT</button>
+    </div>
+</div>
+
+<script src="js/auth.js"></script>
+<script>
+const user = JSON.parse(localStorage.getItem("loggedInUser") || "null");
+
+if (!user || user.role !== "staff") {
+    window.location.href = "login.html";
+}
+
+function showOrders() {
+    const orders = JSON.parse(localStorage.getItem("orders") || "[]");
+    const container = document.getElementById("orders");
+
+    container.innerHTML = "";
+
+    if (orders.length === 0) {
+        container.textContent = "No orders yet.";
+        return;
+    }
+
+    orders.forEach((order, index) => {
+        const card = document.createElement("div");
+        card.style.cssText = "border:1px solid #d6c0a9;padding:12px;margin:12px 0;border-radius:8px;text-align:left";
+
+        const title = document.createElement("h3");
+        title.textContent = "Order #" + (index + 1);
+        card.appendChild(title);
+
+        const details = document.createElement("p");
+        details.textContent = order.items.map(item =>
+            item.name + " (" + item.size + ") x" + item.quantity
+        ).join(", ");
+        card.appendChild(details);
+
+        const total = document.createElement("p");
+        total.textContent = "Total: ₱" + order.total;
+        card.appendChild(total);
+
+        const status = document.createElement("p");
+        status.textContent = "Status: " + order.status;
+        card.appendChild(status);
+
+        const select = document.createElement("select");
+        ["Pending", "Preparing", "Ready", "Completed", "Cancelled"].forEach(value => {
+            const option = document.createElement("option");
+            option.value = value;
+            option.textContent = value;
+            option.selected = order.status === value;
+            select.appendChild(option);
+        });
+
+        select.addEventListener("change", function() {
+            orders[index].status = this.value;
+            localStorage.setItem("orders", JSON.stringify(orders));
+            showOrders();
+        });
+
+        card.appendChild(select);
+        container.appendChild(card);
+    });
+}
+
+if (user && user.role === "staff") {
+    document.getElementById("welcome").textContent = "Welcome, " + user.name;
+    showOrders();
+}
+</script>
       </div>
       <a class="scroll-cue" href="#about"><span></span> SCROLL TO EXPLORE</a>
     </section>
