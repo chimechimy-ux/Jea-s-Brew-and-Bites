@@ -10,7 +10,13 @@
   const nameInput = document.getElementById("authName");
   const passwordInput = document.getElementById("authPassword");
   const submitButton = document.getElementById("authSubmit");
+  const authCard = document.querySelector(".auth-card");
+  const brandEyebrow = document.querySelector(".auth-card > .eyebrow");
+  const authTitle = document.getElementById("authTitle");
+  const authIntro = document.getElementById("authIntro");
+  const authModes = document.querySelector(".auth-modes");
   const sessionPanel = document.getElementById("authSession");
+  const sessionName = document.getElementById("sessionName");
   const signOutButton = document.getElementById("authSignOut");
   let mode = "sign-in";
   let supabaseClient;
@@ -36,8 +42,8 @@
     nameField.hidden = !signingUp;
     nameInput.required = signingUp;
     passwordInput.autocomplete = signingUp ? "new-password" : "current-password";
-    document.getElementById("authTitle").textContent = signingUp ? "Create your account" : "Welcome back";
-    document.getElementById("authIntro").textContent = signingUp
+    authTitle.textContent = signingUp ? "Create your account" : "Welcome back";
+    authIntro.textContent = signingUp
       ? "Create a customer account with your email and a password."
       : "Sign in to your account, or create a customer account to get started.";
     submitButton.textContent = signingUp ? "Create account" : "Sign in";
@@ -47,14 +53,19 @@
   function renderSession(user) {
     const signedIn = Boolean(user);
     form.hidden = signedIn;
-    document.querySelector(".auth-modes").hidden = signedIn;
+    authModes.hidden = signedIn;
+    brandEyebrow.hidden = signedIn;
+    authTitle.hidden = signedIn;
+    authIntro.hidden = signedIn;
     sessionPanel.hidden = !signedIn;
+    authCard.setAttribute("aria-labelledby", signedIn ? "sessionTitle" : "authTitle");
     if (!signedIn) return;
 
-    document.getElementById("sessionEmail").textContent = user.email || "Email unavailable";
-    const trustedRole = user.app_metadata && user.app_metadata.role;
-    const role = trustedRole === "admin" || trustedRole === "staff" ? trustedRole : "customer";
-    document.getElementById("sessionRole").textContent = role;
+    const metadataName = user.user_metadata && typeof user.user_metadata.name === "string"
+      ? user.user_metadata.name.trim()
+      : "";
+    sessionName.textContent = metadataName || user.email || "there";
+    status.hidden = true;
   }
 
   function getOrderReturnPage() {
@@ -135,16 +146,16 @@
         });
         if (result.error) throw result.error;
         if (result.data.session) {
+          renderSession(result.data.session.user);
           returnToOrderPage();
-          showStatus("Your customer account has been created and you're signed in.", false);
         } else {
           showStatus("Account created. Check your email for a confirmation link before signing in.", false);
         }
       } else {
         result = await supabaseClient.auth.signInWithPassword({ email: email, password: password });
         if (result.error) throw result.error;
+        renderSession(result.data.user);
         returnToOrderPage();
-        showStatus("You're signed in.", false);
       }
     } catch (error) {
       showStatus(error.message || "Authentication failed. Please try again.", true);

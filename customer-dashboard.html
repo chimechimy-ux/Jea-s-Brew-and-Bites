@@ -1,0 +1,50 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Customer Dashboard</title>
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+<div class="auth-container">
+    <div class="auth-box">
+        <h1>Welcome to Jea's!</h1>
+        <p id="welcome"></p>
+        <a href="menu.html">Browse Our Menu</a>
+        <h3 style="margin-top:25px">My Orders</h3>
+        <div id="myOrders"></div>
+        <button onclick="logout()">LOG OUT</button>
+    </div>
+</div>
+
+<script src="js/auth.js"></script>
+<script>
+const user = JSON.parse(localStorage.getItem("loggedInUser") || "null");
+
+if (!user || user.role !== "customer") {
+    window.location.href = "login.html";
+} else {
+    document.getElementById("welcome").textContent =
+        "Hello, " + user.name + "!";
+
+    const orders = JSON.parse(localStorage.getItem("orders") || "[]");
+    const myOrders = orders.filter(o => o.email === user.email);
+    const container = document.getElementById("myOrders");
+
+    if (myOrders.length === 0) {
+        container.textContent = "You haven't placed any orders yet.";
+    } else {
+        myOrders.forEach(order => {
+            const p = document.createElement("p");
+            p.textContent = order.items.map(i =>
+                i.name + " (" + i.size + ")"
+            ).join(", ") + " | ₱" + order.total + " | " + order.status;
+            container.appendChild(p);
+        });
+    }
+}
+</script>
+</body>
+</html>

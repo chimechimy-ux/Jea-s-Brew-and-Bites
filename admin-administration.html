@@ -1,0 +1,43 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+<div class="auth-container">
+    <div class="auth-box">
+        <h1>☕ Admin Dashboard</h1>
+        <h3>Jea's Brew & Bites</h3>
+        <p id="welcome"></p>
+        <hr>
+        <h3>Store Overview</h3>
+        <p>Total Orders: <strong id="totalOrders">0</strong></p>
+        <p>Registered Customers: <strong id="totalCustomers">0</strong></p>
+        <p>Sales: <strong id="totalSales">₱0</strong></p>
+        <a href="menu.html">View Menu</a>
+        <br><br>
+        <button onclick="logout()">LOG OUT</button>
+    </div>
+</div>
+<script src="js/auth.js"></script>
+<script>
+const user = JSON.parse(localStorage.getItem("loggedInUser") || "null");
+if (!user || user.role !== "admin") {
+    window.location.href = "login.html";
+} else {
+    document.getElementById("welcome").textContent = "Welcome, " + user.name;
+    const orders = JSON.parse(localStorage.getItem("orders") || "[]");
+    const customers = JSON.parse(localStorage.getItem("customers") || "[]");
+    document.getElementById("totalOrders").textContent = orders.length;
+    document.getElementById("totalCustomers").textContent = customers.length;
+    const sales = orders.filter(o => o.status !== "Cancelled")
+        .reduce((sum, o) => sum + o.total, 0);
+    document.getElementById("totalSales").textContent = "₱" + sales;
+}
+</script>
+</body>
+</html>

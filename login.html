@@ -13,7 +13,7 @@
   <script src="auth-config.js" defer></script>
   <script src="auth.js" defer></script>
 </head>
-<body>
+<body class="auth-body">
   <header class="navbar auth-navbar">
     <a class="logo" href="index.html">Jea's Brew <span>&amp;</span> Bites</a>
     <nav class="nav-links" aria-label="Main navigation">
@@ -48,16 +48,49 @@
         <button class="button button-dark auth-submit" id="authSubmit" type="submit">Sign in</button>
       </form>
 
-      <p class="auth-help">Customer accounts can be created here. Staff and admin accounts must be provisioned by the site owner.</p>
       <p class="auth-status" id="authStatus" role="status" aria-live="polite" hidden></p>
 
       <section class="auth-session" id="authSession" aria-live="polite" hidden>
-        <h2>You're signed in</h2>
-        <p id="sessionEmail"></p>
-        <p>Account type: <strong id="sessionRole">customer</strong></p>
+        <h2 id="sessionTitle">Welcome back, <span id="sessionName"></span></h2>
         <button class="auth-signout" id="authSignOut" type="button">Sign out</button>
       </section>
     </section>
   </main>
+</body>
+</html>
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Jea's Brew & Bites</title>
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+
+<div class="auth-container">
+    <div class="auth-box">
+        <h1>☕ Jea's Brew & Bites</h1>
+        <p>Welcome back! Please log in.</p>
+
+        <form id="loginForm">
+            <input type="email" id="email" placeholder="Email address" required>
+            <input type="password" id="password" placeholder="Password" required>
+
+            <button type="submit">LOG IN</button>
+            <p id="message"></p>
+        </form>
+
+        <p>Don't have an account?
+            <a href="register.html">Register here</a>
+        </p>
+
+        <a href="index.html">Back to Home</a>
+    </div>
+</div>
+
+<script src="js/auth.js"></script>
 </body>
 </html>

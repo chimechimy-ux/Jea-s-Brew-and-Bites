@@ -61,3 +61,60 @@
   <footer class="site-footer"><a class="footer-brand" href="index.html">Jea's Brew<span>&</span>Bites</a><p>Good coffee, good company, good moments.</p><a href="index.html">Back to home ↑</a><small>© <span   year"></span> Jea's Brew   Bite.</small></footer>
 </body>
 </html>
+
+<section class="ordering-section">
+    <h2>Customize Your Order</h2>
+
+    <div class="product">
+        <h3>Iced Spanish Latte</h3>
+        <p>Choose your preferred size and add-ons.</p>
+
+        <label>Size:</label>
+        <select id="drinkSize">
+            <option value="Small" data-price="100">Small - ₱100</option>
+            <option value="Medium" data-price="120">Medium - ₱120</option>
+            <option value="Large" data-price="140">Large - ₱140</option>
+        </select>
+
+        <h4>Add-ons:</h4>
+
+        <label>
+            <input type="checkbox" class="addon" value="Extra Espresso" data-price="25">
+            Extra Espresso (+₱25)
+        </label>
+
+        <label>
+            <input type="checkbox" class="addon" value="Coffee Jelly" data-price="15">
+            Coffee Jelly (+₱15)
+        </label>
+
+        <label>
+            <input type="checkbox" class="addon" value="Whipped Cream" data-price="20">
+            Whipped Cream (+₱20)
+        </label>
+
+        <label>
+            <input type="checkbox" class="addon" value="Biscoff Drizzle" data-price="25">
+            Biscoff Drizzle (+₱25)
+        </label>
+
+        <label>Quantity:</label>
+        <input type="number" id="quantity" value="1" min="1">
+
+        <p id="itemTotal">Total: ₱120</p>
+
+        <button onclick="addToCart()">
+            ADD TO CART
+        </button>
+    </div>
+</section>
+
+<section>
+    <h2>My Shopping Cart</h2>
+    <div id="cartItems"></div>
+    <h3 id="cartTotal">Total: ₱0</h3>
+    <button onclick="checkout()">CHECKOUT</button>
+</section>
+
+<script src="js/cart.js"></script>
+
